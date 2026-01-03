@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  vpn:
+    image: strongswan-vpn
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    secrets:
+      - vpn_server
+      - vpn_dns
+      - vpn_subnet
+      - vpn_user
+      - vpn_password
+    volumes:
+      - ./config:/config
+      - ./pki/certs:/etc/ipsec.d/certs
+      - ./pki/private:/etc/ipsec.d/private
+      - ./pki/cacerts:/etc/ipsec.d/cacerts
+    deploy:
+      restart_policy:
+        condition: on-failure
+
+secrets:
+  vpn_server:
+    external: true
+  vpn_dns:
+    external: true
+  vpn_subnet:
+    external: true
+  vpn_user:
+    external: true
+  vpn_password:
+    external: true

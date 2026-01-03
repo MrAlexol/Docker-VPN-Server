@@ -1,0 +1,46 @@
+# =========================
+# Sensitive data
+# =========================
+.env
+*.pem
+*.key
+*.crt
+
+# PKI (certificates & keys)
+pki/private/
+pki/certs/
+pki/cacerts/
+
+# =========================
+# Docker
+# =========================
+docker-compose.override.yml
+
+# =========================
+# Logs & runtime files
+# =========================
+*.log
+*.pid
+*.sock
+
+# =========================
+# OS / Editors
+# =========================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# Build artifacts
+# =========================
+dist/
+build/
